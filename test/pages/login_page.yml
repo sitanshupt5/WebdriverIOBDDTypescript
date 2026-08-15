@@ -1,0 +1,29 @@
+Login:
+  page_url: "https://ui.freecrm.com/"
+  page_title: "Cogmento CRM"
+  locators:
+    username:
+      wait_profile: quick
+      locator:
+        - "xpath, //input[@placeholder='Email']"
+
+    password:
+      wait_profile: quick
+      locator:
+        - "xpath, //input[@placeholder='Password']"
+
+    login_button:
+      wait_profile: quick
+      locator:
+        - "xpath, //div[text()='Login']"
+        - "css, .ui.fluid.large.blue.submit.button"
+
+    error_message:
+      wait_profile: async
+      locator:
+        - "xpath, //div[@class='ui negative message']"
+
+    error_message_text:
+      wait_profile: async
+      locator:
+        - "xpath, //div[@class='ui negative message']/p"

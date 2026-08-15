@@ -1,0 +1,208 @@
+CreateNewContact:
+  page_url: "https://ui.freecrm.com/contacts/new"
+  page_title: "Cogmento CRM"
+  locators:
+    banner:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@class = 'header item']"
+
+    page_heading:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //span[@class= 'selectable ']"
+
+    cancel_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //button[text()='Cancel']"
+
+    save_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //i[@class = 'save icon']"
+        - "xpath, //button[text()='Save']"
+
+    first_name:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //input[@name='first_name']"
+
+    last_name:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //input[@name='last_name']"
+
+    middle_name:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //input[@name='middle_name']"
+
+    email:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //input[@placeholder='Email address']"
+
+    status_dropdown:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@class='ui field']/label[text()='Status']/following-sibling::div"
+
+    status_dropdown_menu:
+      wait_profile: async
+      locator:
+        - "xpath, //div[@class='ui field']/label[text()='Status']/following-sibling::div/div[contains(@class,'menu transition')]"
+
+    social_channel_type_dropdown:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@name='channel_type']"
+
+    social_channel_type_dropdown_menu:
+      wait_profile: async
+      locator:
+        - "xpath, //div[@name='channel_type']/div[contains(@class,'menu transition')]"
+
+    social_channel_handle:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@name='channel_type']/parent::div/following-sibling::div/descendant::input"
+
+    address_street:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //input[@placeholder='Street Address']"
+
+    address_city:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //input[@placeholder='City']"
+
+    address_state:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //input[@placeholder='State / County']"
+
+    address_zip:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //input[@placeholder='Post Code']"
+
+    address_country_dropdown:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@name = 'country']"
+
+    address_country_dropdown_menu:
+      wait_profile: async
+      locator:
+        - "xpath, //div[@name = 'country']/div[contains(@class,'menu transition')]"
+
+    category_dropdown:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@name='category' and @class = 'ui selection dropdown']/i"
+        - "xpath, //div[@name='category']/i"
+
+    category_dropdown_menu:
+      wait_profile: async
+      locator:
+        - "xpath, //div[@name='category']/div[contains(@class,'menu transition')]"
+
+    timezone_dropdown:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@name ='timezone']/input"
+
+    timezone_dropdown_menu:
+      wait_profile: async
+      locator:
+        - "xpath, //div[@name ='timezone']/div[contains(@class,'menu transition')]"
+
+    phone_number:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //input[@placeholder='Number']"
+
+    phone_country_dropdown:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //label[text() = 'Phone']/following-sibling::div/descendant::div[@name ='hint']"
+
+    phone_country_dropdown_menu:
+      wait_profile: async
+      locator:
+        - "xpath, //label[text() = 'Phone']/following-sibling::div/descendant::div[@name ='hint']/div[contains(@class,'menu transition')]"
+
+    sidebar:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@id = 'main-nav']"
+
+    contacts_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewcontact_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    companies_button:
+      wait_profile: quick
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewcompany_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    deals_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewdeal_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    tasks_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewtask_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
