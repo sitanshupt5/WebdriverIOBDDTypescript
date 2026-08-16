@@ -98,3 +98,22 @@ try {
 } catch (error) {
     console.log('Expected error:', error instanceof Error ? error.message : error);
 }
+
+console.log('\n--- Testing explicit wait profile ---');
+
+console.log('Login username wait profile:', LocatorRegistry.getWaitProfile('Login', 'username'));
+
+
+console.log('\n--- Testing default wait profile ---');
+
+console.log('CreateNewContact sidebar wait profile:', LocatorRegistry.getWaitProfile('CreateNewContact', 'sidebar'));
+
+
+console.log('\n--- Testing page load check true ---');
+
+console.log('CreateNewContact page_heading page load check:', LocatorRegistry.isPageLoadCheckLocator('CreateNewContact', 'page_heading'));
+
+
+console.log('\n--- Testing page load check default false ---');
+
+console.log('CreateNewContact sidebar page load check:', LocatorRegistry.isPageLoadCheckLocator('CreateNewContact', 'sidebar'));
