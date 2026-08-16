@@ -37,6 +37,7 @@ export const config = {
     cucumberOpts: {
 
         require: [
+            './test/utils/TestContext.ts',
             './test/stepdefinitions/**/*.ts'
         ],
 
