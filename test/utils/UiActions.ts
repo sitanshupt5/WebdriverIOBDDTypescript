@@ -4,6 +4,8 @@ import { LocatorRegistry } from './LocatorRegistry.js';
 
 export class UiActions {
 
+    private parentWindowHandle?: string;
+
     private buildSelector(strategy: string, selector: string): string {
 
         switch (strategy.toLowerCase()) {
@@ -230,43 +232,329 @@ export class UiActions {
         }
     }
 
+
     async typeText(page: string, fieldName: string, value: string): Promise<void> {
 
-        console.log(`[DUMMY] typeText -> page=${page}, field=${fieldName}, value=${value}`);
+        const element = await this.findElement(page, fieldName);
+        const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+
+        await element.waitForDisplayed({
+            timeout: WaitFactory.getTimeout(waitProfile),
+            interval: WaitFactory.getPollingInterval(waitProfile)
+        });
+
+        await element.setValue(value);
     }
 
     async click(page: string, fieldName: string): Promise<void> {
 
-        console.log(`[DUMMY] click -> page=${page}, field=${fieldName}`);
+        const element = await this.findElement(page, fieldName);
+        const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+
+        await element.waitForClickable({
+            timeout: WaitFactory.getTimeout(waitProfile),
+            interval: WaitFactory.getPollingInterval(waitProfile)
+        });
+        await element.click();
     }
 
-    async selectCheckbox(page: string, fieldName: string, value: boolean): Promise<void> {
+    async doubleClick(page: string, fieldName: string): Promise<void> {
 
-        console.log(`[DUMMY] selectCheckbox -> page=${page}, field=${fieldName}, value=${value}`);
+        const element = await this.findElement(page, fieldName);
+        const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+        await element.waitForClickable({
+            timeout: WaitFactory.getTimeout(waitProfile),
+            interval: WaitFactory.getPollingInterval(waitProfile)
+        });
+
+        await element.doubleClick();
+    }
+
+    async getText(page: string, fieldName: string): Promise<string> {
+
+        const element = await this.findElement(page, fieldName);
+        const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+        await element.waitForDisplayed({
+            timeout: WaitFactory.getTimeout(waitProfile),
+            interval: WaitFactory.getPollingInterval(waitProfile)
+        });
+
+        return await element.getText();
+    }
+
+    async isElementSelected(page: string, fieldName: string): Promise<boolean> {
+
+        const element = await this.findElement(page, fieldName);
+        return await element.isSelected();
     }
 
     async selectRadio(page: string, fieldName: string): Promise<void> {
 
-        console.log(`[DUMMY] selectRadio -> page=${page}, field=${fieldName}`);
+        const element = await this.findElement(page, fieldName);
+        const selected = await element.isSelected();
+
+        if (!selected) {
+            const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+
+            await element.waitForClickable({
+                timeout: WaitFactory.getTimeout(waitProfile),
+                interval: WaitFactory.getPollingInterval(waitProfile)
+            });
+
+            await element.click();
+        }
+    }
+
+    async selectCheckbox(page: string, fieldName: string, shouldBeSelected: boolean): Promise<void> {
+
+        const element = await this.findElement(page, fieldName);
+        const currentlySelected = await element.isSelected();
+        if (currentlySelected !== shouldBeSelected) {
+            const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+            await element.waitForClickable({
+                timeout: WaitFactory.getTimeout(waitProfile),
+                interval: WaitFactory.getPollingInterval(waitProfile)
+            });
+
+            await element.click();
+        }
+    }
+
+    async unselectCheckbox(page: string, fieldName: string): Promise<void> {
+
+        const element = await this.findElement(page, fieldName);
+        const selected = await element.isSelected();
+
+        if (selected) {
+            const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+            await element.waitForClickable({
+                timeout: WaitFactory.getTimeout(waitProfile),
+                interval: WaitFactory.getPollingInterval(waitProfile)
+            });
+
+            await element.click();
+        }
     }
 
     async selectDropdownOptionByText(page: string, fieldName: string, value: string): Promise<void> {
 
-        console.log(`[DUMMY] selectDropdownOptionByText -> page=${page}, field=${fieldName}, value=${value}`);
+        const element = await this.findElement(page, fieldName);
+        const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+
+        await element.waitForDisplayed({
+            timeout: WaitFactory.getTimeout(waitProfile),
+            interval: WaitFactory.getPollingInterval(waitProfile)
+        });
+
+        await element.selectByVisibleText(value);
     }
 
     async selectDropdownOptionByValue(page: string, fieldName: string, value: string): Promise<void> {
 
-        console.log(`[DUMMY] selectDropdownOptionByValue -> page=${page}, field=${fieldName}, value=${value}`);
+        const element = await this.findElement(page, fieldName);
+        const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+
+        await element.waitForDisplayed({
+            timeout: WaitFactory.getTimeout(waitProfile),
+            interval: WaitFactory.getPollingInterval(waitProfile)
+        });
+
+        await element.selectByAttribute('value', value);
     }
 
-    async selectDropdownOptionByIndex(page: string, fieldName: string, value: number): Promise<void> {
+    async selectDropdownOptionByIndex(page: string, fieldName: string, index: number): Promise<void> {
 
-        console.log(`[DUMMY] selectDropdownOptionByIndex -> page=${page}, field=${fieldName}, value=${value}`);
+        const element = await this.findElement(page, fieldName);
+        const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+
+        await element.waitForDisplayed({
+            timeout: WaitFactory.getTimeout(waitProfile),
+            interval: WaitFactory.getPollingInterval(waitProfile)
+        });
+
+        await element.selectByIndex(index);
     }
 
     async selectFromCustomDropdown(page: string, fieldName: string, value: string): Promise<void> {
 
-        console.log(`[DUMMY] selectFromCustomDropdown -> page=${page}, field=${fieldName}, value=${value}`);
+        /*
+         * Open the custom dropdown.
+         */
+        await this.click(page, fieldName);
+
+        /*
+         * By convention:
+         * * status_dropdown
+         *      ↓
+         * status_dropdown_menu
+         */
+        const menuFieldName = `${fieldName}_menu`;
+        await this.selectFromMenu(page, menuFieldName, value);
     }
+
+    async selectFromMenu(page: string, fieldName: string, value: string): Promise<void> {
+
+        const element = await this.findElement(page, fieldName, {
+            value: value
+        });
+
+        const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+
+        await element.waitForClickable({
+            timeout: WaitFactory.getTimeout(waitProfile),
+            interval: WaitFactory.getPollingInterval(waitProfile)
+        });
+
+        await element.click();
+    }
+
+    async scrollPage(x: number, y: number): Promise<void> {
+
+        await browser.execute((scrollX: number, scrollY: number) => {
+            window.scrollBy(scrollX, scrollY);
+        }, x, y);
+    }
+
+    async scrollToTop(): Promise<void> {
+
+        await browser.execute(() => {
+            window.scrollTo(0, 0);
+        });
+    }
+
+    async scrollToEnd(): Promise<void> {
+
+        await browser.execute(() => {
+            window.scrollTo(0, document.body.scrollHeight);
+        });
+    }
+
+    async scrollToElement(page: string, fieldName: string): Promise<void> {
+
+        const element = await this.findElement(page, fieldName);
+        await element.scrollIntoView({
+            block: 'center', inline: 'center'
+        });
+    }
+
+    async highlightElement(page: string, fieldName: string): Promise<void> {
+
+        const element = await this.findElement(page, fieldName);
+        await browser.execute((target: HTMLElement) => {
+
+            target.style.outline = '3px solid red';
+            target.style.outlineOffset = '2px';
+        }, element);
+    }
+
+    async acceptAlert(): Promise<void> {
+
+        await browser.acceptAlert();
+    }
+
+    async dismissAlert(): Promise<void> {
+
+        await browser.dismissAlert();
+    }
+
+    async getAlertText(): Promise<string> {
+
+        return await browser.getAlertText();
+    }
+
+    async switchToFrame(page: string, fieldName: string): Promise<void> {
+
+        const frameElement = await this.findElement(page, fieldName);
+        const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
+
+        await frameElement.waitForDisplayed({
+            timeout: WaitFactory.getTimeout(waitProfile),
+            interval: WaitFactory.getPollingInterval(waitProfile)
+        });
+
+        await browser.switchFrame(frameElement);
+    }
+
+    async switchToParentFrame(): Promise<void> {
+
+        await browser.switchToParentFrame();
+    }
+
+    async switchToDefaultContent(): Promise<void> {
+
+        await browser.switchFrame(null);
+    }
+
+    async switchToWindow(pageTitle: string, pageUrl: string): Promise<void> {
+
+        if (!this.parentWindowHandle) {
+            this.parentWindowHandle = await browser.getWindowHandle();
+        }
+
+        const handles = await browser.getWindowHandles();
+
+        for (const handle of handles) {
+
+            await browser.switchToWindow(handle);
+            const currentTitle = await browser.getTitle();
+            const currentUrl = await browser.getUrl();
+            const titleMatches = !pageTitle || currentTitle.includes(pageTitle);
+            const urlMatches = !pageUrl || currentUrl.includes(pageUrl);
+
+            if (titleMatches && urlMatches) {
+                return;
+            }
+        }
+
+        throw new Error(`Unable to find a window matching ` + `title '${pageTitle}' and URL '${pageUrl}'.`);
+    }
+
+    async switchToParentWindow(): Promise<void> {
+
+        if (!this.parentWindowHandle) {
+            throw new Error('Parent window handle has not been captured.');
+        }
+
+        await browser.switchToWindow(this.parentWindowHandle);
+    }
+
+    // async typeText(page: string, fieldName: string, value: string): Promise<void> {
+    //
+    //     console.log(`[DUMMY] typeText -> page=${page}, field=${fieldName}, value=${value}`);
+    // }
+    //
+    // async click(page: string, fieldName: string): Promise<void> {
+    //
+    //     console.log(`[DUMMY] click -> page=${page}, field=${fieldName}`);
+    // }
+
+    // async selectCheckbox(page: string, fieldName: string, value: boolean): Promise<void> {
+    //
+    //     console.log(`[DUMMY] selectCheckbox -> page=${page}, field=${fieldName}, value=${value}`);
+    // }
+    //
+    // async selectRadio(page: string, fieldName: string): Promise<void> {
+    //
+    //     console.log(`[DUMMY] selectRadio -> page=${page}, field=${fieldName}`);
+    // }
+
+    // async selectDropdownOptionByText(page: string, fieldName: string, value: string): Promise<void> {
+    //
+    //     console.log(`[DUMMY] selectDropdownOptionByText -> page=${page}, field=${fieldName}, value=${value}`);
+    // }
+    //
+    // async selectDropdownOptionByValue(page: string, fieldName: string, value: string): Promise<void> {
+    //
+    //     console.log(`[DUMMY] selectDropdownOptionByValue -> page=${page}, field=${fieldName}, value=${value}`);
+    // }
+    //
+    // async selectDropdownOptionByIndex(page: string, fieldName: string, value: number): Promise<void> {
+    //
+    //     console.log(`[DUMMY] selectDropdownOptionByIndex -> page=${page}, field=${fieldName}, value=${value}`);
+    // }
+    //
+    // async selectFromCustomDropdown(page: string, fieldName: string, value: string): Promise<void> {
+    //
+    //     console.log(`[DUMMY] selectFromCustomDropdown -> page=${page}, field=${fieldName}, value=${value}`);
+    // }
 }
