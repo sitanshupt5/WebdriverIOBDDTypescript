@@ -1,0 +1,61 @@
+export const config = {
+
+    runner: 'local',
+
+    specs: [
+        './test/features/**/*.feature'
+    ],
+
+    exclude: [],
+
+    maxInstances: 1,
+
+    capabilities: [
+        {
+            browserName: 'chrome'
+        }
+    ],
+
+    logLevel: 'info',
+
+    bail: 0,
+
+    baseUrl: 'https://ui.freecrm.com',
+
+    waitforTimeout: 10000,
+
+    connectionRetryTimeout: 120000,
+
+    connectionRetryCount: 3,
+
+    framework: 'cucumber',
+
+    reporters: [
+        'spec'
+    ],
+
+    cucumberOpts: {
+
+        require: [
+            './test/stepdefinitions/**/*.ts'
+        ],
+
+        backtrace: false,
+
+        dryRun: false,
+
+        failFast: false,
+
+        snippets: true,
+
+        source: true,
+
+        strict: false,
+
+        tagExpression: '',
+
+        timeout: 60000,
+
+        ignoreUndefinedDefinitions: false
+    }
+};

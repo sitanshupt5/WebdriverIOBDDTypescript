@@ -21,6 +21,7 @@ export interface PageMeta {
     pageUrl?: string;
     pageTitle?: string;
     urlRegex?: string;
+    pageHeader?: string;
     locators: Record<string, LocatorMeta>;
 }
 
@@ -162,6 +163,9 @@ export class LocatorRegistry {
         }
         if (typeof pageObject['url_regex'] === 'string') {
             pageMeta.urlRegex = pageObject['url_regex'];
+        }
+        if (typeof pageObject['page_header'] === 'string') {
+            pageMeta.pageHeader = pageObject['page_header'];
         }
 
         return pageMeta;

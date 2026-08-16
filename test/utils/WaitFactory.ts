@@ -24,4 +24,16 @@ export class WaitFactory {
         return this
             .getWaitSettings(profile).pollingInterval;
     }
+
+    static async waitUntil(condition: () => Promise<boolean>, profile: WaitProfile, timeoutMessage?: string): Promise<void> {
+
+        const settings = this.getWaitSettings(profile);
+
+        const options = {
+            timeout: settings.timeout,
+            interval: settings.pollingInterval, ...(timeoutMessage !== undefined ? {timeoutMsg: timeoutMessage} : {})
+        };
+
+        await browser.waitUntil(condition, options);
+    }
 }
