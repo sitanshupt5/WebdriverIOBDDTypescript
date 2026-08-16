@@ -5,7 +5,10 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "wdio run wdio.conf.ts",
+    "test:sample": "wdio run wdio.conf.ts --cucumberOpts.tags=\"@Sample\"",
+    "test:smoke": "wdio run wdio.conf.ts --cucumberOpts.tags=\"@Smoke\"",
+    "test:regression": "wdio run wdio.conf.ts --cucumberOpts.tags=\"@Regression\""
   },
   "keywords": [],
   "author": "",

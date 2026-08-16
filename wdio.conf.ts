@@ -1,4 +1,21 @@
+import type { TestContext } from './test/utils/TestContext.js';
+
+interface CucumberScenarioWorld {
+    gherkinDocument: {
+        uri: string;
+    };
+}
+
 export const config = {
+
+    beforeScenario: function (
+        world: CucumberScenarioWorld,
+        context: TestContext
+    ): void {
+
+        context.featureUri =
+            world.gherkinDocument.uri;
+    },
 
     runner: 'local',
     specs: [

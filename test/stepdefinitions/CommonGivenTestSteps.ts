@@ -23,9 +23,11 @@ Given('Dataset {string} is loaded for the scenario', function (this: TestContext
      * We will replace this with the actual Cucumber
      * scenario URI once the basic execution flow works.
      */
-    const featurePath = 'test/features/cogmento_login.feature';
+    if (!this.featureUri) {
+        throw new Error('Feature URI is not available in TestContext.');
+    }
 
-    const dataFilePath = DataRegistry.getDataFilePath(featurePath);
+    const dataFilePath = DataRegistry.getDataFilePath(this.featureUri);
 
     const dataFileContent = DataRegistry.parseDataFile(dataFilePath);
 

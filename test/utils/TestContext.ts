@@ -6,6 +6,8 @@ export class TestContext extends World {
 
     projectRoot?: string;
 
+    featureUri?: string;
+
     dataFileContent?: Record<string, Record<string, unknown>>;
 
     dataFilePath?: string;

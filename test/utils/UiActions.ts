@@ -4,6 +4,112 @@ import { LocatorRegistry } from './LocatorRegistry.js';
 
 export class UiActions {
 
+    private buildSelector(strategy: string, selector: string): string {
+
+        switch (strategy.toLowerCase()) {
+
+            case 'xpath':
+            case 'css':
+                return selector;
+
+            case 'id':
+                return `[id="${selector}"]`;
+
+            case 'name':
+                return `[name="${selector}"]`;
+
+            case 'class':
+                return `.${selector}`;
+
+            case 'tag':
+                return selector;
+
+            case 'link':
+                return `=${selector}`;
+
+            case 'plink':
+                return `*=${selector}`;
+
+            default:
+                throw new Error(`Unsupported locator strategy '${strategy}'.`);
+        }
+    }
+
+    async waitForElementPresent(selector: string, profile: WaitProfile): Promise<WebdriverIO.Element> {
+
+        const element = $(selector);
+        await element.waitForExist({
+            timeout: WaitFactory.getTimeout(profile),
+            interval: WaitFactory.getPollingInterval(profile),
+            timeoutMsg: `Element was not present within the expected time. Selector: ${selector}`
+        });
+
+        return await element.getElement();
+    }
+
+    async waitForElementVisible(selector: string, profile: WaitProfile): Promise<WebdriverIO.Element> {
+
+        const element = $(selector);
+        await element.waitForDisplayed({
+            timeout: WaitFactory.getTimeout(profile),
+            interval: WaitFactory.getPollingInterval(profile),
+            timeoutMsg: `Element was not visible within the expected time. Selector: ${selector}`
+        });
+
+        return await element.getElement();
+    }
+
+    async waitForElementClickable(selector: string, profile: WaitProfile): Promise<WebdriverIO.Element> {
+
+        const element = $(selector);
+        await element.waitForClickable({
+            timeout: WaitFactory.getTimeout(profile),
+            interval: WaitFactory.getPollingInterval(profile),
+            timeoutMsg: `Element was not clickable within the expected time. Selector: ${selector}`
+        });
+
+        return await element.getElement();
+    }
+
+    async findElement(pageName: string, locatorName: string, parameters: Record<string, string> = {}): Promise<WebdriverIO.Element> {
+
+        const candidates = LocatorRegistry.getCandidates(pageName, locatorName, parameters);
+        const waitProfile = LocatorRegistry.getWaitProfile(pageName, locatorName);
+        let lastError: unknown;
+
+        for (const candidate of candidates) {
+            const selector = this.buildSelector(candidate.strategy, candidate.selector);
+            try {
+                return await this.waitForElementPresent(selector, waitProfile);
+            } catch (error) {
+                lastError = error;
+            }
+        }
+        throw new Error(`Unable to locate '${locatorName}' on page '${pageName}'. `
+            + `All locator candidates failed. ` + `${lastError instanceof Error ? lastError.message : ''}`);
+    }
+
+    async findAllElements(pageName: string, locatorName: string, parameters: Record<string, string> = {}): Promise<WebdriverIO.ElementArray> {
+
+        const candidates = LocatorRegistry.getCandidates(pageName, locatorName, parameters);
+        const waitProfile = LocatorRegistry.getWaitProfile(pageName, locatorName);
+        let lastError: unknown;
+        for (const candidate of candidates) {
+            const selector = this.buildSelector(candidate.strategy, candidate.selector);
+            try {
+                await this.waitForElementPresent(selector, waitProfile);
+                const elements = $$(selector);
+                if (await elements.length > 0) {
+                    return await elements.getElements();
+                }
+            } catch (error) {
+                lastError = error;
+            }
+        }
+        throw new Error(`Unable to locate elements '${locatorName}' on page '${pageName}'. `
+            + `All locator candidates failed. ` + `${lastError instanceof Error ? lastError.message : ''}`);
+    }
+
     async verifyNavigationToPage(pageName: string, strictUrl: boolean = false): Promise<void> {
         await this.verifyPageLoaded();
         await this.verifyPageUrlMatchesRegistry(pageName, strictUrl);
