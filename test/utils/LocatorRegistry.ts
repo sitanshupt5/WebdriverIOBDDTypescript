@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import * as yaml from 'js-yaml';
+import {WaitProfile} from './WaitProfile.js';
 
 
 export interface LocatorCandidate {
@@ -11,6 +12,8 @@ export interface LocatorCandidate {
 
 export interface LocatorMeta {
     locator: LocatorCandidate[];
+    waitProfile: WaitProfile;
+    pageLoadCheck: boolean;
 }
 
 
@@ -138,8 +141,12 @@ export class LocatorRegistry {
                 return this.parseLocatorLine(candidate);
             });
 
+            const waitProfile = this.parseWaitProfile(locatorObject['wait_profile'], pageName, locatorName);
+
+            const pageLoadCheck = locatorObject['page_load_check'] === true;
+
             locatorMap[locatorName] = {
-                locator: candidates
+                locator: candidates, waitProfile, pageLoadCheck
             };
         }
 
@@ -204,6 +211,26 @@ export class LocatorRegistry {
         };
     }
 
+    private static parseWaitProfile(value: unknown, pageName: string, locatorName: string): WaitProfile {
+
+        if (value === undefined || value === null) {
+            return WaitProfile.NORMAL;
+        }
+
+        if (typeof value !== 'string') {
+            throw new LocatorException(`Invalid wait profile for locator '${locatorName}' ` + `on page '${pageName}'. Expected a string.`);
+        }
+
+        const normalized = value.trim().toUpperCase();
+
+        if (!Object.values(WaitProfile)
+            .includes(normalized as WaitProfile)) {
+            throw new LocatorException(`Unsupported wait profile '${value}' ` + `for locator '${locatorName}' ` + `on page '${pageName}'.`);
+        }
+
+        return normalized as WaitProfile;
+    }
+
 
     /**
      * Returns metadata for a page.
@@ -252,6 +279,32 @@ export class LocatorRegistry {
 
             selector: this.interpolate(candidate.selector, parameters)
         }));
+    }
+
+    static getWaitProfile(pageName: string, locatorName: string): WaitProfile {
+
+        const page = this.getPageMeta(pageName);
+
+        const locatorMeta = page.locators[locatorName];
+
+        if (!locatorMeta) {
+            throw new LocatorException(`Locator '${locatorName}' not found on page '${pageName}'.`);
+        }
+
+        return locatorMeta.waitProfile;
+    }
+
+    static isPageLoadCheckLocator(pageName: string, locatorName: string): boolean {
+
+        const page = this.getPageMeta(pageName);
+
+        const locatorMeta = page.locators[locatorName];
+
+        if (!locatorMeta) {
+            throw new LocatorException(`Locator '${locatorName}' not found on page '${pageName}'.`);
+        }
+
+        return locatorMeta.pageLoadCheck;
     }
 
 
