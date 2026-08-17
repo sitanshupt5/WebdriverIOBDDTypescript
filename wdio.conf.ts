@@ -46,7 +46,9 @@ export const config = {
         import: [
             './test/utils/TestContext.ts',
             './test/stepdefinitions/CommonGivenTestSteps.ts',
-            './test/stepdefinitions/CommonThenTestSteps.ts'
+            './test/stepdefinitions/CommonWhenTestSteps.ts',
+            './test/stepdefinitions/CommonThenTestSteps.ts',
+            './test/stepdefinitions/CommonHooks.ts'
         ],
 
         backtrace: false,

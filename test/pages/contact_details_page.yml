@@ -1,0 +1,66 @@
+ContactDetails:
+  page_url: "https://ui.freecrm.com/contacts/"
+  url_regex: '^https://ui\.freecrm\.com/contacts/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+  locators:
+    banner:
+      wait_profile: quick
+      locator:
+        - "xpath, //div[@class = 'header item']"
+
+    email:
+      wait_profile: async
+      locator:
+        - "xpath, //i[@class = 'mail icon']/following-sibling::div"
+
+    sidebar:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@id = 'main-nav']"
+
+    contacts_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewcontact_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    companies_button:
+      wait_profile: quick
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewcompany_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    deals_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewdeal_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    tasks_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewtask_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"

@@ -7,20 +7,20 @@ Feature: Verify navigations for UiCogmento application.
     Given Dataset "HappyPathLogin" is loaded for the scenario
     And I open "Login" page of the application
     Then I verify navigation to "Login" page
-#    When I populate the fields in "Login" page with corresponding data
-#    And I click on "login_button" on "Login" page
-#    Then I verify navigation to "Landing" page
+    When I populate the fields in "Login" page with corresponding data
+    And I click on "login_button" on "Login" page
+    Then I verify navigation to "Landing" page
 
-#  @Sample
-#  Scenario Outline: Verify Login Error Path: "<Scenario>"
-#    Given Dataset "<Dataset>" is loaded for the scenario
-#    And I open "Login" page of the application
-#    When I populate the fields in "Login" page with corresponding data
-#    And I click on "login_button" on "Login" page
-#    Then I verify "error_message_text" text on "Login" page
-#    Examples:
-#    |Scenario          | Dataset             |
-#    |Invalid User Name | InvalidUsernameLogin|
-#    |Invalid Password  | InvalidPasswordLogin|
-#    |Without Password  | NullPasswordLogin   |
-#    |Without User Name | NullUsernameLogin   |
+  @Sample
+  Scenario Outline: Verify Login Error Path: "<Scenario>"
+    Given Dataset "<Dataset>" is loaded for the scenario
+    And I open "Login" page of the application
+    When I populate the fields in "Login" page with corresponding data
+    And I click on "login_button" on "Login" page
+    Then I verify "error_message_text" text on "Login" page
+    Examples:
+    |Scenario          | Dataset             |
+    |Invalid User Name | InvalidUsernameLogin|
+    |Invalid Password  | InvalidPasswordLogin|
+    |Without Password  | NullPasswordLogin   |
+    |Without User Name | NullUsernameLogin   |

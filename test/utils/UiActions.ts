@@ -270,6 +270,12 @@ export class UiActions {
         await element.doubleClick();
     }
 
+    async moveToElement(page: string, fieldName: string): Promise<void> {
+
+        const element = await this.findElement(page, fieldName);
+        await element.moveTo();
+    }
+
     async getText(page: string, fieldName: string): Promise<string> {
 
         const element = await this.findElement(page, fieldName);

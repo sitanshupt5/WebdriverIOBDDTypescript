@@ -1,0 +1,116 @@
+Contacts:
+  page_url: "https://ui.freecrm.com/contacts"
+  page_title: "Cogmento CRM"
+  locators:
+    banner:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@class = 'header item']"
+
+    page_heading:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //span[@class= 'selectable ']"
+
+    select_all_contacts:
+      wait_profile: async
+      page_load_check: true
+      locator:
+        - "xpath, //div[@title = 'Select All']"
+
+    actions_dropdown:
+      wait_profile: quick
+      locator:
+        - "xpath, //div[@class = 'ui blue basic horizontal label']/following-sibling::div[@name='action']"
+
+    actions_dropdown_menu:
+      wait_profile: async
+      locator:
+        - "xpath, //div[@class = 'ui blue basic horizontal label']/following-sibling::div[@name='action']/descendant::div[contains(@class, 'menu')]"
+
+    commit_button:
+      wait_profile: quick
+      locator:
+        - "xpath, //div[@class = 'ui blue basic horizontal label']/following-sibling::div[@class = 'ui basic icon left attached button']"
+
+    confirmation_widget:
+      wait_profile: async
+      locator:
+        - "xpath, //div[text() = 'Confirm']/ancestor::div[contains(@class, 'page modals')]/preceding-sibling::iframe"
+
+    confirmation_accept_button:
+      wait_profile: async
+      locator:
+        - "xpath, //div[text() = 'Confirm']/following-sibling::div[@class = 'actions']/button[text() = 'Yes']"
+
+    confirmation_decline_button:
+      wait_profile: async
+      locator:
+        - "xpath, //div[text() = 'Confirm']/following-sibling::div[@class = 'actions']/button[text() = 'Cancel']"
+
+    table_content:
+      wait_profile: async
+      page_load_check: true
+      locator:
+        - "xpath, //tbody/tr[1]"
+
+    no_content_message:
+      wait_profile: async
+      page_load_check: false
+      locator:
+        - "xpath, //div[@class = 'ui warning message']/p[text()='No records found']"
+
+    sidebar:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@id = 'main-nav']"
+
+    contacts_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewcontact_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    companies_button:
+      wait_profile: quick
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewcompany_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    deals_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewdeal_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    tasks_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewtask_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"

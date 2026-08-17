@@ -240,11 +240,13 @@ export class LocatorRegistry {
      * Returns metadata for a page.
      */
     static getPageMeta(pageName: string): PageMeta {
-        const page = this.pages.get(pageName);
-        if (!page) {
+        const matchingPageName = Array.from(this.pages.keys()).find(key => key.toLowerCase() === pageName.toLowerCase());
+
+        if (!matchingPageName) {
             throw new LocatorException(`Page '${pageName}' not found in LocatorRegistry.`);
         }
-        return page;
+
+        return this.pages.get(matchingPageName)!;
     }
 
 
