@@ -381,37 +381,19 @@ export class UiActions {
         await element.selectByIndex(index);
     }
 
-    async selectFromCustomDropdown(page: string, fieldName: string, value: string): Promise<void> {
+    async selectFromCustomDropdown(page: string, dropdownFieldName: string, menuFieldName: string, optionText: string): Promise<void> {
 
-        /*
-         * Open the custom dropdown.
-         */
-        await this.click(page, fieldName);
-
-        /*
-         * By convention:
-         * * status_dropdown
-         *      ↓
-         * status_dropdown_menu
-         */
-        const menuFieldName = `${fieldName}_menu`;
-        await this.selectFromMenu(page, menuFieldName, value);
+        await this.click(page, dropdownFieldName);
+        await this.selectFromMenu(page, menuFieldName, optionText);
     }
 
-    async selectFromMenu(page: string, fieldName: string, value: string): Promise<void> {
+    async selectFromMenu(page: string, menuFieldName: string, optionText: string): Promise<void> {
 
-        const element = await this.findElement(page, fieldName, {
-            value: value
-        });
+        const menu = await this.findElement(page, menuFieldName);
+        const option = menu.$(`.//div[normalize-space(.)="${optionText}"] | ` + `.//li[normalize-space(.)="${optionText}"]`);
+        await option.waitForClickable();
 
-        const waitProfile = LocatorRegistry.getWaitProfile(page, fieldName);
-
-        await element.waitForClickable({
-            timeout: WaitFactory.getTimeout(waitProfile),
-            interval: WaitFactory.getPollingInterval(waitProfile)
-        });
-
-        await element.click();
+        await option.click();
     }
 
     async scrollPage(x: number, y: number): Promise<void> {

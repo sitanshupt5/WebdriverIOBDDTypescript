@@ -40,10 +40,10 @@ const uiActions = new UiActions();
 
 const mappedDataset = DataRegistry.extractDataset(dataFile, 'HappyPathLogin');
 
-await DataRegistry.mapDataToFields(mappedDataset, uiActions);
+await DataRegistry.mapDataToFields(mappedDataset, 'Login', uiActions);
 
 console.log('\n--- Testing mapDataToFields() with assertion data ---');
 
 const invalidUsernameDataset = DataRegistry.extractDataset(dataFile, 'InvalidUsernameLogin');
 
-await DataRegistry.mapDataToFields(invalidUsernameDataset, uiActions);
+await DataRegistry.mapDataToFields(invalidUsernameDataset, 'Login',  uiActions);

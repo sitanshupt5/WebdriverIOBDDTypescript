@@ -40,7 +40,8 @@ When('I populate the fields in {string} page with corresponding data',
     }
 
     const uiActions = new UiActions();
-    await DataRegistry.mapDataToFields(this.dataset, uiActions);
+
+    await DataRegistry.mapDataToFields(this.dataset, pageName, uiActions);
 });
 
 

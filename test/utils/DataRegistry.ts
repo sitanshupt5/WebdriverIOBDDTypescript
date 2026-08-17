@@ -144,16 +144,22 @@ export class DataRegistry {
         };
     }
 
-    static async mapDataToFields(dataset: Dataset, uiActions: UiActions): Promise<void> {
+    static async mapDataToFields(
+        dataset: Record<string, unknown>,
+        pageName: string,
+        uiActions: UiActions
+    ): Promise<void> {
+
+        const pageKey = pageName.replace(/\s+/g, '').toLowerCase();
 
         for (const [key, value] of Object.entries(dataset)) {
 
-            const {
-                page, fieldName, fieldType
-            } = this.splitKey(key);
+            const {page, fieldName, fieldType} = this.splitKey(key);
+            if (page.toLowerCase() !==pageName.toLowerCase()) {
+                continue;
+            }
 
             switch (fieldType) {
-
                 case 'input':
                     await uiActions.typeText(page, fieldName, String(value));
                     break;
@@ -178,12 +184,26 @@ export class DataRegistry {
                     await uiActions.selectDropdownOptionByIndex(page, fieldName, Number(value));
                     break;
 
-                case 'dbutton':
-                    await uiActions.click(page, fieldName);
+                case 'dbutton': {
+
+                    const menuKey = `${page}_${fieldName}_menu_dlist`;
+                    const menuValue = dataset[menuKey];
+                    if (menuValue === undefined || menuValue === null) {
+                        throw new Error(`No corresponding dlist entry found for ` + `dropdown '${key}'. Expected '${menuKey}'.`);
+                    }
+
+                    const menuFieldName = `${fieldName}_menu`;
+                    await uiActions.selectFromCustomDropdown(page, fieldName, menuFieldName, String(menuValue));
+
                     break;
+                }
 
                 case 'dlist':
-                    await uiActions.selectFromCustomDropdown(page, fieldName, String(value));
+
+                    /*
+                     * dlist is handled together with its
+                     * corresponding dbutton.
+                     */
                     break;
 
                 case 'text':
