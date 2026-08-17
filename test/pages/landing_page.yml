@@ -1,0 +1,68 @@
+Landing:
+  page_url: "https://ui.freecrm.com"
+  page_title: "Cogmento CRM"
+  locators:
+    search_box:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //input[@placeholder='Search']"
+
+    banner:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@class = 'header item']"
+
+    sidebar:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //div[@id = 'main-nav']"
+
+    contacts_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewcontact_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    companies_button:
+      wait_profile: quick
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewcompany_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    deals_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewdeal_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
+
+    tasks_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]"
+
+    createnewtask_button:
+      wait_profile: quick
+      page_load_check: true
+      locator:
+        - "xpath, //a[contains(@href,'contacts')]/following-sibling::button"
